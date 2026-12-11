@@ -1,20 +1,13 @@
 void main() {
-    // Instance of this class
-    CarController cc = new CarController();
+    // The 800x560 panel minus one 100x60 car picture
+    CarModel model = new CarModel(700, 500);
+    model.addCar(CarFactory.createVolvo240());
+    model.addCar(CarFactory.createSaab95());
 
-    boolean carChoice = true;
+    CarView view = new CarView("CarSim 1.0", model);
+    CarController controller = new CarController(model, view);
+    new CarFleetController(model, view);
 
-    if (carChoice) {
-        Volvo240 volvo = new Volvo240();
-        volvo.setStartPos(50, 50);
-        cc.cars.add(volvo);
-    } else {
-        Saab95 saab = new Saab95();
-        saab.setStartPos(150, 150);
-        cc.cars.add(saab);
-    }
-
-    // Start a new view and send a reference to the controller as well as which car was chosen
-    cc.frame = new CarView("CarSim 1.0", cc, carChoice);
-    cc.startTimer();
+    view.display();
+    controller.start();
 }
