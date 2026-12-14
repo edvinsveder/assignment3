@@ -1,5 +1,6 @@
 import java.awt.*;
 
+// Use HasTurbo as interface instead of hardcode it to SAAB only
 public class Saab95 extends Car implements HasTurbo {
 
     private boolean turboOn;
@@ -18,7 +19,7 @@ public class Saab95 extends Car implements HasTurbo {
     }
     
     
-    // Saab95 implements its own speedFactor as designated by its superclass
+    // Saab95 implements own speed factor 
     protected double speedFactor() {
         double turbo = 1;
         if(turboOn) turbo = 1.3;

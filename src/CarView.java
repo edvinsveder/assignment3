@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-// The view in the MVC pattern. Shows the cars and the buttons, but doesn't know what the buttons do.
+// MVC - View
 public class CarView extends JFrame {
     private static final int X = 800;
     private static final int Y = 800;
@@ -10,7 +10,6 @@ public class CarView extends JFrame {
     private JPanel controlPanel = new JPanel();
     private JPanel gasPanel = new JPanel();
     private JLabel gasLabel = new JLabel("Amount of gas");
-    // Initial value 50, min 0, max 100, step 1
     private JSpinner gasSpinner = new JSpinner(new SpinnerNumberModel(50, 0, 100, 1));
 
     public CarView(String title, CarModel model) {
@@ -18,7 +17,6 @@ public class CarView extends JFrame {
         model.addObserver(drawPanel);
 
         this.setTitle(title);
-        // Set the size of the content, so that the window border doesn't cover the cars
         this.getContentPane().setPreferredSize(new Dimension(X, Y-40));
         this.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         this.add(drawPanel);

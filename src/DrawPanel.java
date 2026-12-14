@@ -6,10 +6,9 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 
-// This panel represents the animated part of the view with the car images.
 public class DrawPanel extends JPanel implements ModelObserver {
     private CarModel model;
-    private Map<String, BufferedImage> images = new HashMap<>(); // Model name -> picture
+    private Map<String, BufferedImage> images = new HashMap<>(); 
 
     public DrawPanel(int width, int height, CarModel model) {
         this.model = model;

@@ -1,4 +1,3 @@
-// Creates cars, so that other classes don't need to know about Volvo240 and Saab95
 public class CarFactory {
 
     public static Car createVolvo240() {

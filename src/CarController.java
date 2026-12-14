@@ -1,9 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
 
-// The controller in the MVC pattern. Connects the buttons and the timer to the model.
+// MVC - Controller
 public class CarController {
-    // The delay (ms) corresponds to 20 updates/second (hz)
     private final int delay = 50;
     private Timer timer;
 

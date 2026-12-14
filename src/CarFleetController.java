@@ -1,4 +1,3 @@
-// Adds the buttons for adding and removing cars
 public class CarFleetController {
 
     public CarFleetController(CarModel model, CarView view) {

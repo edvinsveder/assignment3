@@ -3,19 +3,19 @@ import java.awt.*;
 public abstract class Car implements Movable {
 
     // Private fields used within the class 
-    private int nrDoors;        // Number of doors on the car
-    private double enginePower; // Engine power of the car
-    private double currentSpeed;// The current speed of the car
-    private double savedSpeed;  // Saving the speed in another variable
-    private Color color;        // Color of the car
-    private String modelName;   // The car model name
-    private double x_cord;  // Current X location 
-    private double y_cord;  // Current Y location
-    private int direction;  // Current heading / direction 
+    private int nrDoors;        
+    private double enginePower; 
+    private double currentSpeed;
+    private double savedSpeed;
+    private Color color;     
+    private String modelName;
+    private double x_cord;
+    private double y_cord;  
+    private int direction;  
 
     protected abstract double speedFactor(); // Abstract var must be implemented in each subclass
     
-    protected Car(int nrDoors, double enginePower, Color color, String modelName) { // Constructor
+    protected Car(int nrDoors, double enginePower, Color color, String modelName) { 
         this.nrDoors = nrDoors;
         this.enginePower = enginePower;
         this.color = color;
@@ -98,7 +98,7 @@ public abstract class Car implements Movable {
         currentSpeed = 0;
     }
      
-    public void move() { // Update  
+    public void move() { 
         switch (direction) {
             case 0:
                 this.y_cord = this.y_cord + currentSpeed; // Moves north

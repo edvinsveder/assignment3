@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// The model in the MVC pattern. Holds the cars and moves them.
+// MVC - Model
 public class CarModel {
     private static final int MAX_CARS = 10;
 
@@ -11,7 +11,7 @@ public class CarModel {
     private int width;
     private int height;
 
-    public CarModel(int width, int height) {
+    public CarModel(int width, int height) { // Constructor - set initial size of car
         this.width = width;
         this.height = height;
     }
@@ -26,15 +26,13 @@ public class CarModel {
         }
     }
 
-    // Moves all cars one step
+    // Moves all cars one step. Check colission with walls
     public void update() {
         for (Car car : cars) {
             car.move();
-            // Checking collision with right and left walls
             if (car.getX() <= 0 || car.getX() >= width) {
                 car.invertCar();
             }
-            // Checking collision with top and bottom walls
             if (car.getY() <= 0 || car.getY() >= height) {
                 car.turnRight();
                 car.turnRight();
@@ -49,14 +47,12 @@ public class CarModel {
 
     public void addCar(Car car) {
         if (cars.size() >= MAX_CARS) return;
-        // Five cars per row, so that they don't start on top of each other
         int i = cars.size();
         car.setStartPos(20 + (i % 5) * 130, 20 + (i / 5) * 100);
         cars.add(car);
         notifyObservers();
     }
 
-    // Removes the last added car
     public void removeCar() {
         if (cars.isEmpty()) return;
         cars.remove(cars.size() - 1);
